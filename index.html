@@ -693,6 +693,16 @@ nav button .ic{font-size:23px}
 .p4d-cam{position:absolute;top:15%;width:100%;text-align:center;pointer-events:none;color:#b0586e;font-size:12px;letter-spacing:3px;font-weight:800;z-index:5}
 .p4d-hint{position:absolute;bottom:8%;width:100%;text-align:center;pointer-events:none;color:rgba(255,255,255,.95);font-size:11.5px;letter-spacing:.5px;text-shadow:0 1px 4px rgba(90,40,20,.55);z-index:5;animation:hintFade 1s ease forwards 6s}
 
+
+/* Compact five-destination tab bar with an overflow menu for secondary pages */
+nav{box-sizing:border-box;left:50%;right:auto;transform:translateX(-50%);width:min(430px,calc(100vw - 28px));max-width:calc(100vw - 28px);min-width:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:7px;overflow:hidden}
+nav button{box-sizing:border-box;width:100%;min-width:0;min-height:62px;padding:6px 2px;gap:4px;font-size:9px;line-height:1.1;letter-spacing:0;text-align:center;white-space:normal;overflow-wrap:anywhere}
+nav button .ic{font-size:20px;line-height:1}
+#moreMenu{display:none;position:fixed;z-index:51;left:50%;transform:translateX(-50%);bottom:calc(91px + env(safe-area-inset-bottom));width:min(430px,calc(100vw - 28px));box-sizing:border-box;padding:12px;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:1px solid var(--line2);border-radius:22px;background:rgba(13,14,17,.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 14px 44px rgba(0,0,0,.65)}
+#moreMenu.open{display:grid}
+#moreMenu button{min-width:0;min-height:68px;padding:8px 4px;border:1px solid var(--line2);border-radius:14px;background:rgba(255,255,255,.035);color:var(--txt);font:inherit;font-size:11px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;white-space:normal}
+#moreMenu button span{font-size:21px;line-height:1}
+@media(max-width:360px){nav{width:calc(100vw - 18px);max-width:calc(100vw - 18px)}nav button{font-size:8px}#moreMenu{width:calc(100vw - 18px);grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -943,7 +953,7 @@ nav button .ic{font-size:23px}
     <div style="font-size:46px;line-height:1.2">🐬</div>
     <div class="h1x" style="margin:6px 0 4px">Thế giới 4D — Thực tế ảo</div>
     <div class="sub">🐬 Cá heo · 🐷 Heo · 🐨 Koala · 🐸 Ếch · 🐼 Trúc · 🦊 Cáo · 🐢 Rùa · 🦁 Sư tử · 🦌 Hươu · 🐘 Voi — xoay 720° · zoom · xoay 360°</div>
-    <button class="btn volt" style="margin-top:12px" onclick="go('dolphin',document.querySelectorAll('nav button')[9]);setTimeout(openDolphin4D,80)">🐬🐷🐨🐸🐼 MỞ THẾ GIỚI 4D</button>
+    <button class="btn volt" style="margin-top:12px" onclick="go('dolphin',document.getElementById('moreBtn'));setTimeout(openDolphin4D,80)">🐬🐷🐨🐸🐼 MỞ THẾ GIỚI 4D</button>
   </div>
   <div class="card">
     <h3>🐾 Bé cưng của bạn <span class="hint" id="pet2Name"></span></h3>
@@ -1245,19 +1255,22 @@ nav button .ic{font-size:23px}
 <div id="gqToast"></div>
 <div id="lvOverlay"><div class="lv-badge"><div style="font-size:46px">🎉</div><div style="font-size:13px;letter-spacing:3.5px;font-weight:800;opacity:.7">LEVEL UP</div><div id="lvNew" style="font-size:60px;font-weight:800;line-height:1.1">2</div><div style="font-size:12.5px;opacity:.78;font-weight:600">+20 🪙 · 🏝️ Đảo đang phát triển!</div></div></div>
 <div id="hatchOverlay"><div class="lv-badge" style="background:linear-gradient(135deg,#fff3c9,#ffd98a);color:#3a2a08;box-shadow:0 0 100px rgba(255,217,138,.5)"><div style="font-size:12.5px;letter-spacing:3.5px;font-weight:800;opacity:.7">TRỨNG NỞ!</div><div id="hatchFace" style="font-size:82px;line-height:1.25">🥚</div><div id="hatchName" style="font-size:21px;font-weight:800;margin-top:6px">...</div></div></div>
-<nav>
-  <button class="on" onclick="go('dash',this)"><span class="ic">◉</span>Dashboard</button>
-  <button onclick="go('fast',this)"><span class="ic">⏱</span>Fasting</button>
-  <button onclick="go('health',this)"><span class="ic">♥</span>Health</button>
-  <button onclick="go('nutri',this)"><span class="ic">🍴</span>Nutrition</button>
-  <button onclick="go('exe',this)"><span class="ic">🏃</span>Exercise</button>
-  <button onclick="go('quest',this)"><span class="ic">🎯</span>Nhiệm vụ</button>
-  <button onclick="go('island',this)"><span class="ic">🏝️</span>Đảo</button>
-  <button onclick="go('hist',this)"><span class="ic">↺</span>Lịch sử</button>
-  <button onclick="go('set',this)"><span class="ic">⚙</span>Cài đặt</button>
-  <button onclick="go('dolphin',this);setTimeout(openDolphin4D,80)"><span class="ic">🐬</span>4D</button>
-  <button onclick="go('pets',this);setTimeout(petzEnsure,300)"><span class="ic">🐾</span>Pets</button>
+<nav aria-label="Điều hướng chính">
+  <button class="on" onclick="go('dash',this)"><span class="ic">◉</span><span>Trang chủ</span></button>
+  <button onclick="go('fast',this)"><span class="ic">⏱</span><span>Fasting</span></button>
+  <button onclick="go('health',this)"><span class="ic">♥</span><span>Sức khỏe</span></button>
+  <button onclick="go('nutri',this)"><span class="ic">🍴</span><span>Dinh dưỡng</span></button>
+  <button onclick="go('exe',this)"><span class="ic">🏃</span><span>Vận động</span></button>
+  <button id="moreBtn" aria-expanded="false" onclick="toggleMoreMenu(this)"><span class="ic">☰</span><span>Thêm</span></button>
 </nav>
+<div id="moreMenu" role="menu" aria-label="Các mục khác">
+  <button role="menuitem" onclick="go('quest',this)"><span>🎯</span>Nhiệm vụ</button>
+  <button role="menuitem" onclick="go('island',this)"><span>🏝️</span>Đảo</button>
+  <button role="menuitem" onclick="go('hist',this)"><span>↺</span>Lịch sử</button>
+  <button role="menuitem" onclick="go('set',this)"><span>⚙️</span>Cài đặt</button>
+  <button role="menuitem" onclick="go('dolphin',this);setTimeout(openDolphin4D,80)"><span>🐬</span>Thế giới 4D</button>
+  <button role="menuitem" onclick="go('pets',this);setTimeout(petzEnsure,300)"><span>🐾</span>Thú cưng</button>
+</div>
 
 <div class="modal" id="sheetQ"><div class="sheet"><div class="grab"></div>
   <h2>🛡 Sàng lọc an toàn</h2>
@@ -1314,12 +1327,16 @@ let selPreset=16, selGoal=3, pendingStart=null;
 function go(t,btn){
   document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
   const el=document.getElementById('t-'+t);void el.offsetWidth;el.classList.add('on');
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
+  const moreMenu=document.getElementById('moreMenu');if(moreMenu)moreMenu.classList.remove('open');
+  const moreBtn=document.getElementById('moreBtn');if(moreBtn)moreBtn.setAttribute('aria-expanded','false');
+  const nav=document.querySelector('nav');const activeButton=nav&&nav.contains(btn)?btn:(moreBtn||document.querySelector('nav button'));if(activeButton)activeButton.classList.add('on');
   document.getElementById('hdrTitle').textContent=TITLES[t];
   applyLang(document.getElementById('hdrTitle'));
   window.scrollTo({top:0});
   if(t!=='dolphin'){if(window.__d4dStarted)pauseDolphin4D();if(window.__pigStarted)pausePig4D();if(window.__koaStarted)pauseKoala4D();if(window.__frogStarted)pauseFrog4D();if(window.__pandaStarted)pausePanda4D();if(window.__foxStarted)pauseFox4D();if(window.__ruaStarted)pauseRua4D();if(window.__suStarted)pauseSu4D();if(window.__huStarted)pauseHu4D();if(window.__voStarted)pauseVo4D();}
 }
+function toggleMoreMenu(btn){const m=document.getElementById('moreMenu');if(!m)return;const open=m.classList.toggle('open');btn.setAttribute('aria-expanded',String(open))}
 function openSheet(id){document.getElementById(id).classList.add('on')}
 function closeSheet(id){document.getElementById(id).classList.remove('on')}
 function why(t,b){award('edu',10,5,'Knowledge +10!');document.getElementById('whyTitle').textContent=translateText(t);document.getElementById('whyBody').textContent=translateText(b);applyLang(document.getElementById('sheetWhy'));openSheet('sheetWhy')}
