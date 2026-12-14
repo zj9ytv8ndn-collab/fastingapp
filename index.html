@@ -1354,7 +1354,13 @@ function qFinish(){
   set('contra',checked);
   doStart(pendingStart,approved);closeSheet('sheetQ');
 }
-function doStart(h,ack){set('sess',{start:Date.now(),plan:h*3600e3,ack});render();go('dash',document.querySelector('nav button'))}
+function doStart(h,ack){
+  set('sess',{start:Date.now(),plan:h*3600e3,ack});
+  closeSheet('sheetQ');
+  const dashButton=document.querySelector('nav button');
+  if(dashButton)go('dash',dashButton);
+  try{render()}catch(e){console.error('Dashboard refresh failed after fast start:',e)}
+}
 function endFast(){
   const s=session();if(!s)return;
   const hrs=(Date.now()-s.start)/3600e3;
