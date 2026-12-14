@@ -1332,25 +1332,29 @@ function startFlow(){
   else{pendingStart=selPreset;renderQ();openSheet('sheetQ')}
 }
 function renderQ(){
-  const med=CAT(pendingStart)[0].includes("y tế");
-  document.getElementById('qMed').style.display=med?'block':'none';
   document.getElementById('qList').innerHTML=CONTRA.map((c,i)=>`<label class="tgl"><span>${c}</span><span class="switch"><input type="checkbox" class="qc" data-i="${i}" onchange="qToggle()"><i></i></span></label>`).join('');
+  document.getElementById('qAck').checked=false;
   applyLang(document.getElementById('sheetQ'));
   qToggle();
 }
-function qToggle(){document.getElementById('qWarn').style.display=[...document.querySelectorAll('.qc')].some(c=>c.checked)?'block':'none'}
+function qToggle(){
+  const risk=[...document.querySelectorAll('.qc')].some(c=>c.checked);
+  const med=CAT(pendingStart)[0].includes("y tế");
+  document.getElementById('qWarn').style.display=risk?'block':'none';
+  document.getElementById('qMed').style.display=(risk||med)?'block':'none';
+}
 function qFinish(){
   const checked=CONTRA.filter((_,i)=>document.querySelector(`.qc[data-i="${i}"]`).checked);
   const med=CAT(pendingStart)[0].includes("y tế");
-  if(checked.length){
-    alert(translateText("Bạn đã chọn yếu tố nguy cơ. Không bắt đầu fasting khi chưa được chuyên gia y tế đánh giá và hướng dẫn."));
+  const approved=document.getElementById('qAck').checked;
+  if((checked.length||med)&&!approved){
+    alert(translateText("Bạn cần được chuyên gia y tế đánh giá và xác nhận phù hợp trước khi bắt đầu giao thức này."));
     return;
   }
-  if(med&&!document.getElementById('qAck').checked){alert(translateText("Bạn phải xác nhận đã được bác sĩ phê duyệt để bắt đầu chế độ này."));return}
   set('contra',checked);
-  doStart(pendingStart,med);closeSheet('sheetQ');
+  doStart(pendingStart,approved);closeSheet('sheetQ');
 }
-function doStart(h,ack){set('sess',{start:Date.now(),plan:h*3600e3,ack});render()}
+function doStart(h,ack){set('sess',{start:Date.now(),plan:h*3600e3,ack});render();go('dash',document.querySelector('nav button'))}
 function endFast(){
   const s=session();if(!s)return;
   const hrs=(Date.now()-s.start)/3600e3;
