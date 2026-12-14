@@ -703,6 +703,15 @@ nav button .ic{font-size:20px;line-height:1}
 #moreMenu button{min-width:0;min-height:68px;padding:8px 4px;border:1px solid var(--line2);border-radius:14px;background:rgba(255,255,255,.035);color:var(--txt);font:inherit;font-size:11px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;white-space:normal}
 #moreMenu button span{font-size:21px;line-height:1}
 @media(max-width:360px){nav{width:calc(100vw - 18px);max-width:calc(100vw - 18px)}nav button{font-size:8px}#moreMenu{width:calc(100vw - 18px);grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Pet / island tab: compact cards and readable empty/loading states */
+#t-island .card{padding:16px;margin-bottom:12px}
+#t-island .card h3{margin-bottom:12px}
+#t-island .gq-dex{min-height:56px;align-items:center}
+#t-island .gq-shop{min-height:56px}
+.pet-empty{grid-column:1/-1;min-height:54px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 14px;border:1px dashed var(--line2);border-radius:14px;background:rgba(255,255,255,.025);color:var(--sub);font-size:13px;line-height:1.5}
+.pet-empty-featured{min-height:82px;margin:4px 0 2px;font-size:15px}
+@media(max-width:380px){#t-island .card{padding:14px;margin-bottom:10px}#t-island .gq-dex{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}}
 </style>
 </head>
 <body>
@@ -940,11 +949,11 @@ nav button .ic{font-size:20px;line-height:1}
 </section>
 
 <section class="tab" id="t-island">
-  <div class="card"><h3>📖 Bộ sưu tập thú cưng</h3><div class="gq-dex" id="gqDex"></div><div class="sub" style="margin-top:10px" id="gqDexNote"></div></div>
-  <div class="card"><h3>🐣 Thú cưng của bạn</h3><div style="position:relative;text-align:center"><div id="gqPet" style="text-align:center"></div><div id="pigRunBox" style="display:none;position:absolute;inset:0;z-index:6;align-items:center;justify-content:center;background:rgba(10,14,20,.94);border-radius:18px;border:1.5px solid var(--line2)"></div></div></div>
-  <div class="card"><h3>🛒 Cửa hàng thú cưng</h3><div class="row" style="border:0;padding-top:0"><span id="gqBalLbl"></span><b class="v" style="font-size:17px">🪙 <span id="gqCoins3">0</span></b></div><div class="gq-shop" id="gqPetShop"></div></div>
-  <div class="card"><h3>🪙 Cửa hàng trang trí</h3><div class="row" style="border:0;padding-top:0"><span>Số dư:</span><b class="v" style="font-size:17px">🪙 <span id="gqCoins2">0</span></b></div><div class="gq-shop" id="gqShop"></div></div>
-  <div class="card"><h3>👤 Hồ sơ</h3><div id="gqAv"></div></div>
+  <div class="card"><h3>📖 Bộ sưu tập thú cưng</h3><div class="gq-dex" id="gqDex"><div class="pet-empty">📖 Bộ sưu tập sẽ hiển thị tại đây khi dữ liệu tải xong.</div></div><div class="sub" style="margin-top:10px" id="gqDexNote">🥚 Hoàn thành nhiệm vụ để mở khóa thú cưng mới.</div></div>
+  <div class="card"><h3>🐣 Thú cưng của bạn</h3><div style="position:relative;text-align:center"><div id="gqPet" style="text-align:center"><div class="pet-empty pet-empty-featured">🐣 Người bạn đồng hành sẽ xuất hiện tại đây.</div></div><div id="pigRunBox" style="display:none;position:absolute;inset:0;z-index:6;align-items:center;justify-content:center;background:rgba(10,14,20,.94);border-radius:18px;border:1.5px solid var(--line2)"></div></div></div>
+  <div class="card"><h3>🛒 Cửa hàng thú cưng</h3><div class="row" style="border:0;padding-top:0"><span id="gqBalLbl"></span><b class="v" style="font-size:17px">🪙 <span id="gqCoins3">0</span></b></div><div class="gq-shop" id="gqPetShop"><div class="pet-empty">🛒 Cửa hàng đang chuẩn bị vật phẩm…</div></div></div>
+  <div class="card"><h3>🪙 Cửa hàng trang trí</h3><div class="row" style="border:0;padding-top:0"><span>Số dư:</span><b class="v" style="font-size:17px">🪙 <span id="gqCoins2">0</span></b></div><div class="gq-shop" id="gqShop"><div class="pet-empty">✨ Trang trí đảo của bạn sẽ hiển thị tại đây.</div></div></div>
+  <div class="card"><h3>👤 Hồ sơ</h3><div id="gqAv"><div class="pet-empty">👤 Chọn ảnh đại diện và cá nhân hóa hồ sơ của bạn.</div></div></div>
 </section>
 
 
@@ -2640,7 +2649,7 @@ function gameRender(){
   let g=get('game',{xp:0,coins:0,decor:{},av:'\u{1F9D1}\u200D\u{1F680}'});
   if(!get('starter',0)){L.setItem('starter','1');g.xp+=200;g.coins+=100;L.setItem('game',JSON.stringify(g));
     setTimeout(()=>{toastMsg('\u{1F680} '+(LANG==='en'?'Starter boost! +200 XP +100':'Tăng tốc tân thủ! +200 XP +100 \u{1FA99}')+' \u{1FA99}');confetti(40)},600);}
-  const L=LANG==='en';
+  const isEnglish=LANG==='en';
   const lv=LVL(g.xp),cap=lvlCap(lv),prev=lvlCap(lv-1);
   // tự động trao thưởng theo điều kiện (an toàn, không dựa vào độ dài fast)
   QUESTS.forEach(q=>{if(q.chk())award(q.id,q.xp,q.cnn||q.cn,q.msg)});
@@ -2669,12 +2678,12 @@ function gameRender(){
     const clk=`onclick="toggleQuest('${q.id}')"`;
     const x2=q.id===boostId()?'<span class="gq-x2">\u26A1 x2</span>':'';
     return `<div class="gq-q ${done?'gq-done':''}"><div class="gq-chk" ${clk} style="cursor:pointer">${done?'✓':''}</div>
-    <div class="gq-n" style="font-size:13.5px;font-weight:600;cursor:pointer" ${clk}>${L?q.en:q.vi}${x2}</div>
+    <div class="gq-n" style="font-size:13.5px;font-weight:600;cursor:pointer" ${clk}>${isEnglish?q.en:q.vi}${x2}</div>
     <div class="gq-xp">+${qd.got[q.id]&&q.id===boostId()?q.xp*2:q.xp} XP</div></div>`}).join(''));
   // achievements
   let seenArr=get('achSeen',[]);
   set('gqAch',ACH.map(a=>{const ok=a[4]();const isNew=ok&&!seenArr.includes(a[0]);if(isNew)seenArr.push(a[0]);
-    return `<div class="gq-a ${ok?(isNew?'new ':''):'lk'}"><div class="e">${a[1]}</div><div class="t">${L?a[3]:a[2]}</div><div class="chipsmall" style="margin-top:3px">${ok?'\u2705':'\u{1F512}'}</div></div>`}).join(''));set('achSeen',seenArr);
+    return `<div class="gq-a ${ok?(isNew?'new ':''):'lk'}"><div class="e">${a[1]}</div><div class="t">${isEnglish?a[3]:a[2]}</div><div class="chipsmall" style="margin-top:3px">${ok?'\u2705':'\u{1F512}'}</div></div>`}).join(''));set('achSeen',seenArr);
   // island
   const items=ISL.filter(i=>lv>=i.lv).map(i=>`<span class="it" style="left:${i.x}%;top:${i.y}%">${i.e}</span>`).join('')
     +DECOR.filter(d=>(g.decor||{})[d.id]).map(d=>`<span class="it" style="left:${d.x}%;top:${d.y}%">${d.e}</span>`).join('');
@@ -2762,25 +2771,25 @@ function gameRender(){
   if(sc){sc.style.background=sky.bg;sc.style.filter=stormOn?'brightness(.72)':sky.tint}
   const nx=ISL.find(i=>lv<i.lv);
   const remXP=lvlCap(lv)-g.xp;
-  set('gqNext',(nx?`\u{1F512} ${L?'Next unlock':'Mở khóa tiếp theo'}: ${nx.e} · ${L?'Level':'Cấp'} ${nx.lv} — <b style="color:var(--volt)">${L?'XP to go':'còn'} ${remXP} XP</b>`:(L?'Island fully bloomed!':'Đảo đã phát triển hoàn chỉnh!')));
+  set('gqNext',(nx?`\u{1F512} ${isEnglish?'Next unlock':'Mở khóa tiếp theo'}: ${nx.e} · ${isEnglish?'Level':'Cấp'} ${nx.lv} — <b style="color:var(--volt)">${isEnglish?'XP to go':'còn'} ${remXP} XP</b>`:(isEnglish?'Island fully bloomed!':'Đảo đã phát triển hoàn chỉnh!')));
   // shop
   set('gqShop',DECOR.map(d=>{const owned=(g.decor||{})[d.id];
-    return `<div class="gq-s"><div class="e">${d.e}</div><button class="gq-buy" ${owned||g.coins<d.p?'disabled':''} onclick="buyDecor('${d.id}',${d.p})">${owned?(L?'Owned':'Đã mua'):`\u{1FA99} ${d.p}`}</button></div>`}).join(''));
+    return `<div class="gq-s"><div class="e">${d.e}</div><button class="gq-buy" ${owned||g.coins<d.p?'disabled':''} onclick="buyDecor('${d.id}',${d.p})">${owned?(isEnglish?'Owned':'Đã mua'):`\u{1FA99} ${d.p}`}</button></div>`}).join(''));
   // profile
   set('gqAv',`<div style="display:flex;align-items:center;gap:14px"><div style="font-size:56px">${g.av}</div>
    <div><div style="font-size:20px;font-weight:800">LV ${lv} · ${g.xp} XP</div>
-   <div class="sub">\u{1F525} ${get('streak',{n:0}).n} ${L?'day streak':'chuỗi ngày'} · \u{1FA99} ${g.coins}</div>
-   <div class="sub" style="margin-top:6px">${L?'Avatar:':'Chọn avatar:'} ${['\u{1F9D1}\u200D\u{1F680}','\u{1F9D8}','\u{1F3CB}\uFE0F','\u{1F9DC}','\u{1F9B8}','\u{1F9D1}\u200D\u{1F3A8}','\u{1F9D1}\u200D\u{1F373}','\u{1F9D1}\u200D\u{1F33E}','\u{1F9D1}\u200D\u{1F52C}','\u{1F9D1}\u200D\u{1F3A4}','\u{1F3C3}','\u{1F31F}'].map(a=>`<span style="cursor:pointer;font-size:24px;margin:0 4px;display:inline-block;${g.av===a?'filter:drop-shadow(0 0 8px var(--volt))':''}" onclick="setAv('${a}')">${a}</span>`).join('')}</div></div></div>`);
+   <div class="sub">\u{1F525} ${get('streak',{n:0}).n} ${isEnglish?'day streak':'chuỗi ngày'} · \u{1FA99} ${g.coins}</div>
+   <div class="sub" style="margin-top:6px">${isEnglish?'Avatar:':'Chọn avatar:'} ${['\u{1F9D1}\u200D\u{1F680}','\u{1F9D8}','\u{1F3CB}\uFE0F','\u{1F9DC}','\u{1F9B8}','\u{1F9D1}\u200D\u{1F3A8}','\u{1F9D1}\u200D\u{1F373}','\u{1F9D1}\u200D\u{1F33E}','\u{1F9D1}\u200D\u{1F52C}','\u{1F9D1}\u200D\u{1F3A4}','\u{1F3C3}','\u{1F31F}'].map(a=>`<span style="cursor:pointer;font-size:24px;margin:0 4px;display:inline-block;${g.av===a?'filter:drop-shadow(0 0 8px var(--volt))':''}" onclick="setAv('${a}')">${a}</span>`).join('')}</div></div></div>`);
   // rương bí ẩn
   const opened=get('chestDay')===TD();
   set('gqChest',opened
-    ?`<div style="text-align:center;padding:6px"><div style="font-size:54px;filter:grayscale(.6);opacity:.6">\u{1F4E6}</div><div class="sub" style="margin-top:6px">${L?'Opened today — come back tomorrow!':'Đã mở hôm nay — quay lại ngày mai!'}</div></div>`
-    :`<div class="gq-chest" style="text-align:center;padding:6px" onclick="openChest()"><div style="font-size:56px;animation:chestBounce 1.8s ease-in-out infinite">\u{1F381}</div><div class="sub" style="margin-top:6px">${L?'Tap to open the chest…':'Chạm để mở rương…'}</div></div>`);
+    ?`<div style="text-align:center;padding:6px"><div style="font-size:54px;filter:grayscale(.6);opacity:.6">\u{1F4E6}</div><div class="sub" style="margin-top:6px">${isEnglish?'Opened today — come back tomorrow!':'Đã mở hôm nay — quay lại ngày mai!'}</div></div>`
+    :`<div class="gq-chest" style="text-align:center;padding:6px" onclick="openChest()"><div style="font-size:56px;animation:chestBounce 1.8s ease-in-out infinite">\u{1F381}</div><div class="sub" style="margin-top:6px">${isEnglish?'Tap to open the chest…':'Chạm để mở rương…'}</div></div>`);
   // bạn có biết
   const fi=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
   const fDone=qd.got['fact'];
-  set('gqFact',`${L?FACTS[fi%FACTS.length].en:FACTS[fi%FACTS.length].vi}
-    <div style="margin-top:10px"><button class="btn ghost sm" ${fDone?'disabled':''} onclick="award('fact',5,5,'Curious mind +5!');gameRender()">${fDone?'\u2705':'\u{1F4D6}'} ${L?'Done reading +5 XP':'Đọc xong +5 XP'}</button></div>`);
+  set('gqFact',`${isEnglish?FACTS[fi%FACTS.length].en:FACTS[fi%FACTS.length].vi}
+    <div style="margin-top:10px"><button class="btn ghost sm" ${fDone?'disabled':''} onclick="award('fact',5,5,'Curious mind +5!');gameRender()">${fDone?'\u2705':'\u{1F4D6}'} ${isEnglish?'Done reading +5 XP':'Đọc xong +5 XP'}</button></div>`);
   // tiến độ quest hôm nay
   const doneN=QUESTS.filter(q=>qd.got[q.id]).length;
   set('gqDayFill',(doneN/QUESTS.length*100).toFixed(0)+'%');
@@ -2790,12 +2799,12 @@ function gameRender(){
   const wq=Object.values(wk).filter(d=>Object.keys(d).length).length;
   const wh=Math.round(get('hist',[]).filter(x=>x.start>=Date.now()-7*864e5).reduce((s,x)=>s+(x.end-x.start)/3600e3,0));
   const wwt=Object.values(wk).filter(d=>d.water).length;
-  set('gqWeek',`<div class="row"><span>${L?'Quest days':'Ngày làm nhiệm vụ'}</span><b class="v">${wq}/7</b></div>
-   <div class="row"><span>${L?'Hours fasted':'Giờ đã fast'}</span><b class="v">${wh}h</b></div>
-   <div class="row"><span>${L?'Hydration days':'Ngày đủ nước'}</span><b class="v">${wwt}/7</b></div>`);
+  set('gqWeek',`<div class="row"><span>${isEnglish?'Quest days':'Ngày làm nhiệm vụ'}</span><b class="v">${wq}/7</b></div>
+   <div class="row"><span>${isEnglish?'Hours fasted':'Giờ đã fast'}</span><b class="v">${wh}h</b></div>
+   <div class="row"><span>${isEnglish?'Hydration days':'Ngày đủ nước'}</span><b class="v">${wwt}/7</b></div>`);
   // banner tăng tốc tân thủ
   set('gqBoost',boostOn()
-    ?`<div style="background:linear-gradient(135deg,rgba(212,255,63,.14),rgba(70,235,215,.08));border:1.5px solid color-mix(in srgb,var(--volt) 45%,transparent);border-radius:16px;padding:13px 15px;margin:12px 0;font-size:13px;font-weight:700">\u{1F680} ${L?'STARTER BOOST \u00D73 XP \u2014 ends in ':'T\u0102NG T\u1ED0C T\u00C2N TH\u1EE6 \u00D73 XP \u2014 c\u00F2n '}<span style="color:var(--volt)">${boostLeft()}</span><div class="sub" style="font-weight:500;margin-top:3px">${L?'Earn your first pet fast, then normal pace':'Kiếm bé đầu tiên thật nhanh, sau đó về nhịp thường'}</div></div>`
+    ?`<div style="background:linear-gradient(135deg,rgba(212,255,63,.14),rgba(70,235,215,.08));border:1.5px solid color-mix(in srgb,var(--volt) 45%,transparent);border-radius:16px;padding:13px 15px;margin:12px 0;font-size:13px;font-weight:700">\u{1F680} ${isEnglish?'STARTER BOOST \u00D73 XP \u2014 ends in ':'T\u0102NG T\u1ED0C T\u00C2N TH\u1EE6 \u00D73 XP \u2014 c\u00F2n '}<span style="color:var(--volt)">${boostLeft()}</span><div class="sub" style="font-weight:500;margin-top:3px">${isEnglish?'Earn your first pet fast, then normal pace':'Kiếm bé đầu tiên thật nhanh, sau đó về nhịp thường'}</div></div>`
     :'');
   // đăng nhập 7 ngày
   const ls=claimDay();
@@ -2805,10 +2814,10 @@ function gameRender(){
   // thú cưng
   const hearts2=g.hearts||0;
   const fedY=!!qlog[YD()];
-  let mood=!doneN&&!fedY?['\u{1F622}',L?'misses you':'nhớ bạn lắm']:!doneN?['\u{1F634}',L?'waiting for breakfast':'đang chờ bữa sáng']:['\u{1F60A}',L?'happy':'vui vẻ'];
+  let mood=!doneN&&!fedY?['\u{1F622}',isEnglish?'misses you':'nhớ bạn lắm']:!doneN?['\u{1F634}',isEnglish?'waiting for breakfast':'đang chờ bữa sáng']:['\u{1F60A}',isEnglish?'happy':'vui vẻ'];
   const golden=((fi*7)%50===0);
   const storm=(fi%5===0)&&!get('stormC'+TD());
-  if(storm)mood=['\u{1F631}',L?'scared of thunder':'sợ sấm mưa'];
+  if(storm)mood=['\u{1F631}',isEnglish?'scared of thunder':'sợ sấm mưa'];
   const owned=(g.pets||[]).slice();
   if(!owned.length&&lv>=5){const np=hatchPet();if(np)owned.push(np.e)}
   const aura=!doneN&&!fedY?'drop-shadow(0 0 18px #8a93a3)':!doneN?'drop-shadow(0 0 18px #5aa8ff)':'drop-shadow(0 0 20px #ffe05c)';
@@ -2818,7 +2827,7 @@ function gameRender(){
     const prog=Math.min(1,g.xp/lvlCap(4));
     const stg=EGG_STAGES[Math.min(4,Math.floor(prog*5))];
     core=`<span class="gq-pet gq-egg" style="filter:${aura}">${stg}</span>
-    <div class="sub" style="margin-top:10px">${L?'Hatch at Level 5':'Nở ở cấp 5'} — <b style="color:var(--volt)">${L?'XP to go':'còn'} ${Math.max(0,lvlCap(4)-g.xp)} XP</b></div>`;
+    <div class="sub" style="margin-top:10px">${isEnglish?'Hatch at Level 5':'Nở ở cấp 5'} — <b style="color:var(--volt)">${isEnglish?'XP to go':'còn'} ${Math.max(0,lvlCap(4)-g.xp)} XP</b></div>`;
   }else{
     try{window.__lastPet=act}catch(e){}
     const pn=PETS.find(p=>p.e===act)||{vi:'Bé',en:'Pet'};
@@ -2833,8 +2842,8 @@ function gameRender(){
     const hr=new Date().getHours();
     const hrsFed=(Date.now()-(+get('lastFeed',Date.now())))/3600e3;
     const sadL=hrsFed<20?0:hrsFed<44?1:2;
-    if(sadL===2)mood[1]=L?'so lonely...':'rất rất nhớ bạn...';
-    else if(sadL===1)mood[1]=L?'a little hungry...':'đói và buồn...';
+    if(sadL===2)mood[1]=isEnglish?'so lonely...':'rất rất nhớ bạn...';
+    else if(sadL===1)mood[1]=isEnglish?'a little hungry...':'đói và buồn...';
     const night=hr>=22||hr<6;
     const nightOk=night&&sadL===0;
     const expr=sadL===2?'\u{1F62D}':sadL===1?'\u{1F622}':nightOk?'\u{1F4A4}':(Date.now()-(get('patT',0))<3e5?'\u{1F60D}':mood[0]);
@@ -2842,11 +2851,11 @@ function gameRender(){
     const actAnim=sadL>0?'petBob 4s ease-in-out infinite':nightOk?'petBob 3.2s ease-in-out infinite':`${anim} 2.2s ease-in-out infinite`;
     const zzz=nightOk?'<span class="zzz">\u{1F4A4}</span>':'';
     const sadFx=sadL>0?'<span class="sadCloud">\u{1F327}\uFE0F</span>'+(sadL===2?'<span class="tear t1"></span><span class="tear t2"></span>':''):'';
-    if(sadL===2&&!get('miss'+TD(),0)){set('miss'+TD(),'1');thanksTxt=L?'You were gone so long... please don\u2019t leave me again \u{1F62D}':'Bé đợi bạn mãi… đừng bỏ bé nữa nhé \u{1F62D}';setTimeout(()=>{thanksTxt='';gameRender()},6000);}
+    if(sadL===2&&!get('miss'+TD(),0)){set('miss'+TD(),'1');thanksTxt=isEnglish?'You were gone so long... please don\u2019t leave me again \u{1F62D}':'Bé đợi bạn mãi… đừng bỏ bé nữa nhé \u{1F62D}';setTimeout(()=>{thanksTxt='';gameRender()},6000);}
     const nm=(g.petNames||{})[act];
     core=`<span class="gq-pet" id="gqPetFace" onclick="patPet()" style="filter:${aura};width:${size+24}px;height:${size+24}px;animation:${actAnim};position:relative;display:inline-block">${golden?'\u2728':''}${sadFx}${petIMG(act,(pn.vi||'').indexOf('xám')>-1?'cat':null)}<span class="pSparkle" style="top:4%;left:10%">\u2728</span><span class="pSparkle" style="bottom:16%;right:4%;animation-delay:1.5s">\u2728</span><span class="pSparkle" style="top:34%;right:-2%;animation-delay:2.4s;font-size:10px">\u2728</span><span style="position:absolute;top:-4px;right:-8px;font-size:${Math.round(size/2.6)}px">${g.wear||''}</span>${zzz}</span>
     ${g.pet?'<div class="gq-ctl"><button id="gqBtnRun" onclick="gpToggleRun()">🏃 Chạy</button><button onclick="gpJumpF(15)">🤸 Nhảy</button><button id="gqBtnDance" onclick="gpToggleDance()">🕺 Nhảy múa</button></div><div class="sub" style="text-align:center;margin-top:8px;font-size:11px">Bấm thử — bé sẽ chạy, nhảy, nhảy múa ngay trong chuồng</div>':''}
-    <div style="font-size:15px;font-weight:800;margin-top:10px">${crown}${golden?'\u2B50 ':''}${act} ${nm?('<span style="color:var(--volt)">'+nm+'</span> <span class="sub" style="font-weight:600">· '+(L?pn.en:pn.vi)+'</span>'):(L?pn.en:pn.vi)} ${expr} <span class="sub">· ${L?szLbl[1]:szLbl[0]}</span> <span style="cursor:pointer;font-size:13px" onclick="renamePet()">\u{1F4DD}</span></div>
+    <div style="font-size:15px;font-weight:800;margin-top:10px">${crown}${golden?'\u2B50 ':''}${act} ${nm?('<span style="color:var(--volt)">'+nm+'</span> <span class="sub" style="font-weight:600">· '+(isEnglish?pn.en:pn.vi)+'</span>'):(isEnglish?pn.en:pn.vi)} ${expr} <span class="sub">· ${isEnglish?szLbl[1]:szLbl[0]}</span> <span style="cursor:pointer;font-size:13px" onclick="renamePet()">\u{1F4DD}</span></div>
     ${(()=>{const hg=(Date.now()-(+get('lastFeed',Date.now())))/3600e3;
     const hunger=Math.max(4,Math.min(100,Math.round(100-hg*5)));
     const hc=hunger>50?'var(--green)':hunger>25?'var(--orange)':'var(--red)';
@@ -2856,40 +2865,40 @@ function gameRender(){
     const emoK=sadL===2?'cry':sadL===1?'sad':nightOk?'sleepy':hunger<30?'hungry':(Date.now()-(+get('patT',0))<3e5)?'loved':'happy';
     const emoA=QUIPS_EMO[emoK];
     const emoQ=emoA[Math.floor(Date.now()/9000)%emoA.length];
-    return `<div style="margin-top:8px"><span class="emoChip">${L?EMO_META[emoK][1]:EMO_META[emoK][0]}</span></div>
-    <div class="sub" style="margin-top:6px;font-size:11px">\u2764\uFE0F ${ph} · ${L?'care':'chăm sóc'} · \u{1F4C5} ${age} ${L?'care days':'ngày chăm'} · \u23F1\uFE0F ${(()=>{const b=(g.petBorn||{})[act];return b?Math.max(1,Math.ceil((Date.now()-b)/864e5)):1})()} ${L?'days raised':'ngày đã nuôi'}</div>
-    <div style="margin-top:7px;font-size:12px;font-weight:700">\u{1F356} ${L?'Hunger':'Đói'}: <span class="hungerBar"><i style="width:${hunger}%;background:${hc};box-shadow:0 0 8px ${hc}"></i></span> <span style="color:${hc}">${hunger}%</span></div>
-    <div class="sub" style="margin-top:5px;font-size:11px">\u{1F9E0} ${L?'Personality':'Tính cách'}: <b>${L?pers[2][1]:pers[2][0]}</b></div>
-    <div class="sub" style="margin-top:5px;font-size:12.5px;font-style:italic;color:var(--gold)">\u201C${L?emoQ[1]:emoQ[0]}\u201D</div>
-    <button class="btn ghost sm" style="margin-top:10px" onclick="petTrick()">\u{1F3AA} ${L?'Do a trick!':'Biểu diễn xiếc!'}</button>`})()}${thanksTxt?`<div style="margin-top:9px"><span class="gq-bubble2">${thanksTxt}</span></div>`:''}`;
-    if(golden)core+=`<div class="sub" style="color:var(--gold);font-weight:700;margin-top:4px">\u{1F31F} ${L?'Golden day! Your pet shines today':'Ngày vàng! Pet rực rỡ hôm nay'}</div>`;
+    return `<div style="margin-top:8px"><span class="emoChip">${isEnglish?EMO_META[emoK][1]:EMO_META[emoK][0]}</span></div>
+    <div class="sub" style="margin-top:6px;font-size:11px">\u2764\uFE0F ${ph} · ${isEnglish?'care':'chăm sóc'} · \u{1F4C5} ${age} ${isEnglish?'care days':'ngày chăm'} · \u23F1\uFE0F ${(()=>{const b=(g.petBorn||{})[act];return b?Math.max(1,Math.ceil((Date.now()-b)/864e5)):1})()} ${isEnglish?'days raised':'ngày đã nuôi'}</div>
+    <div style="margin-top:7px;font-size:12px;font-weight:700">\u{1F356} ${isEnglish?'Hunger':'Đói'}: <span class="hungerBar"><i style="width:${hunger}%;background:${hc};box-shadow:0 0 8px ${hc}"></i></span> <span style="color:${hc}">${hunger}%</span></div>
+    <div class="sub" style="margin-top:5px;font-size:11px">\u{1F9E0} ${isEnglish?'Personality':'Tính cách'}: <b>${isEnglish?pers[2][1]:pers[2][0]}</b></div>
+    <div class="sub" style="margin-top:5px;font-size:12.5px;font-style:italic;color:var(--gold)">\u201C${isEnglish?emoQ[1]:emoQ[0]}\u201D</div>
+    <button class="btn ghost sm" style="margin-top:10px" onclick="petTrick()">\u{1F3AA} ${isEnglish?'Do a trick!':'Biểu diễn xiếc!'}</button>`})()}${thanksTxt?`<div style="margin-top:9px"><span class="gq-bubble2">${thanksTxt}</span></div>`:''}`;
+    if(golden)core+=`<div class="sub" style="color:var(--gold);font-weight:700;margin-top:4px">\u{1F31F} ${isEnglish?'Golden day! Your pet shines today':'Ngày vàng! Pet rực rỡ hôm nay'}</div>`;
   }
   const bondLv=Math.min(10,Math.floor((g.bond||0)/3)+1);
-   core+=`<div class="sub" style="margin-top:6px">\u2764\uFE0F ${hearts2} · ${L?'Pat me! (tap)':'Vuốt đầu bé nhé!'} · \u{1F495} Bond Lv.${bondLv}</div>`;
+   core+=`<div class="sub" style="margin-top:6px">\u2764\uFE0F ${hearts2} · ${isEnglish?'Pat me! (tap)':'Vuốt đầu bé nhé!'} · \u{1F495} Bond Lv.${bondLv}</div>`;
    if(!get('crave'+TD())&&g.pet){const want=FOODS[fi%5];const opts=[want,FOODS[(fi+1)%5],FOODS[(fi+3)%5]];
-     core+=`<div style="margin-top:12px"><div class="sub" style="font-weight:700;margin-bottom:8px">\u{1F37D}\uFE0F ${L?'Pet is craving… pick the right food!':'Bé đang thèm… chọn đúng món nhé!'}</div>
+     core+=`<div style="margin-top:12px"><div class="sub" style="font-weight:700;margin-bottom:8px">\u{1F37D}\uFE0F ${isEnglish?'Pet is craving… pick the right food!':'Bé đang thèm… chọn đúng món nhé!'}</div>
       ${opts.map(f=>`<span class="gq-food" onclick="feedCrave('${f}')">${f}</span>`).join('')}</div>`}
 
    if(g.pet){const phG=(g.petHearts||{})[g.pet]||0;
-     if(phG>=100&&owned.length<PETS.length)core+=`<button class="btn volt" style="margin-top:12px" onclick="adoptNewPet()">\u{1F393} ${L?'This pet graduated! Raise a new baby':'Bé đã trưởng thành! Nở nuôi bé mới'}</button>`}
-   if(storm&&g.pet)core+=`<div class="gq-rec" style="margin-top:12px"><b>\u{26C8}\uFE0F ${L?'Storm! Pet is scared':'Bão! Bé đang sợ'}</b><div class="sub" style="margin:6px 0">${L?'Complete 1 quest or spend 10 coins to shelter your pet':'Hoàn thành 1 nhiệm vụ hoặc 10\u{1FA99} để che chở bé'}</div><button class="btn volt sm" onclick="calmStorm()">\u{1F302} ${L?'Shelter pet (+5)':'Che ô cho bé (+5 ❤️)'}</button></div>`;
-   core+=`<div class="sub" style="margin-top:5px;font-size:10.5px;color:var(--sub2)">\u{1F4D6} ${owned.length}/${PETS.length} · ${L?'pets collected':'thú cưng đã sưu tầm'}</div>`;
+     if(phG>=100&&owned.length<PETS.length)core+=`<button class="btn volt" style="margin-top:12px" onclick="adoptNewPet()">\u{1F393} ${isEnglish?'This pet graduated! Raise a new baby':'Bé đã trưởng thành! Nở nuôi bé mới'}</button>`}
+   if(storm&&g.pet)core+=`<div class="gq-rec" style="margin-top:12px"><b>\u{26C8}\uFE0F ${isEnglish?'Storm! Pet is scared':'Bão! Bé đang sợ'}</b><div class="sub" style="margin:6px 0">${isEnglish?'Complete 1 quest or spend 10 coins to shelter your pet':'Hoàn thành 1 nhiệm vụ hoặc 10\u{1FA99} để che chở bé'}</div><button class="btn volt sm" onclick="calmStorm()">\u{1F302} ${isEnglish?'Shelter pet (+5)':'Che ô cho bé (+5 ❤️)'}</button></div>`;
+   core+=`<div class="sub" style="margin-top:5px;font-size:10.5px;color:var(--sub2)">\u{1F4D6} ${owned.length}/${PETS.length} · ${isEnglish?'pets collected':'thú cưng đã sưu tầm'}</div>`;
   set('gqPet',core);
   const prb=document.getElementById('pigRunBox');
   if(prb&&owned.length&&act){prb.style.display='none';setRunnerPet(act);}
   else if(prb)prb.style.display='none';
   const inv=(g.inv||[]);
   if(inv.length){const cnt={};inv.forEach(x=>cnt[x]=(cnt[x]||0)+1);
-   core+=`<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"><div class="sub" style="font-weight:700;margin-bottom:8px">\u{1F392} ${L?'Backpack — tap to use / wear':'Túi đồ \u2014 chạm để dùng / đeo'}</div>
+   core+=`<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"><div class="sub" style="font-weight:700;margin-bottom:8px">\u{1F392} ${isEnglish?'Backpack — tap to use / wear':'Túi đồ \u2014 chạm để dùng / đeo'}</div>
    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">${inv.filter((v,i)=>inv.indexOf(v)===i).map(id=>{const it=PITEMS.find(x=>x.id===id);if(!it)return'';const on=g.wear===it.e;
-     return `<span class="gq-food" style="${on?'border-color:var(--volt);box-shadow:0 0 10px color-mix(in srgb,var(--volt) 35%,transparent)':''}" title="${L?it.en:it.vi}" onclick="useItem('${id}')">${it.e}${cnt[id]>1?'<sup style="font-size:9px">'+cnt[id]+'</sup>':''}${on?'<div style="font-size:8px;color:var(--volt)">\u2713</div>':''}</span>`}).join('')}</div></div>`;
+     return `<span class="gq-food" style="${on?'border-color:var(--volt);box-shadow:0 0 10px color-mix(in srgb,var(--volt) 35%,transparent)':''}" title="${isEnglish?it.en:it.vi}" onclick="useItem('${id}')">${it.e}${cnt[id]>1?'<sup style="font-size:9px">'+cnt[id]+'</sup>':''}${on?'<div style="font-size:8px;color:var(--volt)">\u2713</div>':''}</span>`}).join('')}</div></div>`;
    set('gqPet',core);}
   set('gqPetShop',PITEMS.map(it=>{const own=(g.inv||[]).filter(x=>x===it.id).length;
-    return `<div class="gq-s"><div class="e">${it.e}</div><div class="t">${L?it.en:it.vi}${own?' \u00D7'+own:''}</div>
+    return `<div class="gq-s"><div class="e">${it.e}</div><div class="t">${isEnglish?it.en:it.vi}${own?' \u00D7'+own:''}</div>
      <button class="gq-buy" ${g.coins<it.p?'disabled':''} onclick="buyItem('${it.id}')">\u{1FA99} ${it.p}</button></div>`}).join(''));
-  set('gqDexNote',`\u{1F95A} ${L?'One egg hatches at Level 5 \u00B7 Raise your pet to Legend (100\u2764\uFE0F) to adopt a new baby':'Tr\u1EE9ng n\u1EDF \u1EDF c\u1EA5p 5 \u00B7 Nu\u00F4i b\u00E9 \u0111\u1EBFn Huy\u1EC1n tho\u1EA1i (100\u2764\uFE0F) \u0111\u1EC3 nh\u1EADn b\u00E9 m\u1EDBi'}`);
+  set('gqDexNote',`\u{1F95A} ${isEnglish?'One egg hatches at Level 5 \u00B7 Raise your pet to Legend (100\u2764\uFE0F) to adopt a new baby':'Tr\u1EE9ng n\u1EDF \u1EDF c\u1EA5p 5 \u00B7 Nu\u00F4i b\u00E9 \u0111\u1EBFn Huy\u1EC1n tho\u1EA1i (100\u2764\uFE0F) \u0111\u1EC3 nh\u1EADn b\u00E9 m\u1EDBi'}`);
   set('gqDex',PETS.map(p=>{const ow=owned.includes(p.e);const act2=(g.pet||owned[owned.length-1])===p.e;
-   return `<div class="gq-p ${ow?'ow':'lk'}" style="cursor:pointer;${act2?'border-color:var(--volt);box-shadow:0 0 0 2px color-mix(in srgb,var(--volt) 65%,transparent),0 0 18px color-mix(in srgb,var(--volt) 30%,transparent)':''}" onclick="${ow?`setPet('${p.e}')`:'lockedPetTap()'}">${ow?petIMG(p.e,(p.vi||'').indexOf('xám')>-1?'cat':null):p.e}<div class="t">${ow?('\u2705 '+((g.petNames||{})[p.e]||(L?p.en:p.vi))):(L?'Not yet':'Chưa có')}</div>${act2?`<div class="chipsmall" style="color:var(--volt);font-weight:800">${L?'\u2B50 ACTIVE':'\u2B50 \u0110ang nu\u00F4i'}</div>`:''}</div>`}).join(''));
+   return `<div class="gq-p ${ow?'ow':'lk'}" style="cursor:pointer;${act2?'border-color:var(--volt);box-shadow:0 0 0 2px color-mix(in srgb,var(--volt) 65%,transparent),0 0 18px color-mix(in srgb,var(--volt) 30%,transparent)':''}" onclick="${ow?`setPet('${p.e}')`:'lockedPetTap()'}">${ow?petIMG(p.e,(p.vi||'').indexOf('xám')>-1?'cat':null):p.e}<div class="t">${ow?('\u2705 '+((g.petNames||{})[p.e]||(isEnglish?p.en:p.vi))):(isEnglish?'Not yet':'Chưa có')}</div>${act2?`<div class="chipsmall" style="color:var(--volt);font-weight:800">${isEnglish?'\u2B50 ACTIVE':'\u2B50 \u0110ang nu\u00F4i'}</div>`:''}</div>`}).join(''));
   // nudge dashboard
   const nz=document.getElementById('petNudge');
   const hrsF=(Date.now()-(+get('lastFeed',Date.now())))/3600e3;
@@ -2899,8 +2908,8 @@ function gameRender(){
   if(get('greetDay')!==TD()){L.setItem('greetDay',TD());
     const bl=Math.min(10,Math.floor((g.bond||0)/3)+1);
     const hh=new Date().getHours();
-    const tod=hh>=5&&hh<11?['\u{1F31E}',L?'Good morning!':'Chào buổi sáng!']:hh<18?['\u2600\uFE0F',L?'Good afternoon!':'Chào buổi chiều!']:hh<22?['\u{1F305}',L?'Good evening!':'Chào buổi tối!']:['\u{1F319}',L?'Late night! Rest well':'Khuya rồi! Nghỉ ngơi nhé'];
-    const gm=bl>=7?tod[0]+' '+(L?'You are the best!':'Bạn là nhất!')+' '+tod[1]:bl>=4?tod[0]+' '+(L?'Missed you so much!':'Nhớ bạn quá!')+' '+tod[1]:tod[0]+' '+tod[1];
+    const tod=hh>=5&&hh<11?['\u{1F31E}',isEnglish?'Good morning!':'Chào buổi sáng!']:hh<18?['\u2600\uFE0F',isEnglish?'Good afternoon!':'Chào buổi chiều!']:hh<22?['\u{1F305}',isEnglish?'Good evening!':'Chào buổi tối!']:['\u{1F319}',isEnglish?'Late night! Rest well':'Khuya rồi! Nghỉ ngơi nhé'];
+    const gm=bl>=7?tod[0]+' '+(isEnglish?'You are the best!':'Bạn là nhất!')+' '+tod[1]:bl>=4?tod[0]+' '+(isEnglish?'Missed you so much!':'Nhớ bạn quá!')+' '+tod[1]:tod[0]+' '+tod[1];
     setTimeout(()=>toastMsg(gm+' \u{1F43E}'),700);}
   const an2=document.getElementById('gqAnim');if(an2)an2.textContent=get('anim',1)===1?'Bật':'Tắt';
 }
